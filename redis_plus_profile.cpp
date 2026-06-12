@@ -84,8 +84,8 @@ redis_plus_profile_connection_add(redis_plus_profile_t *profile, char *host, cha
         opts.port = new_conn->port;
     }
     opts.password = new_conn->password;
-    opts.connect_timeout = std::chrono::milliseconds(new_conn->timeout_us);   // Required.
-    opts.socket_timeout = std::chrono::milliseconds(new_conn->timeout_us);    // Required.
+    opts.connect_timeout = std::chrono::milliseconds(timeout_ms);
+    opts.socket_timeout = std::chrono::milliseconds(timeout_ms);
 
     ConnectionPoolOptions pool_opts;
     pool_opts.size = 3;
