@@ -88,7 +88,7 @@ redis_plus_profile_connection_add(redis_plus_profile_t *profile, char *host, cha
     opts.socket_timeout = std::chrono::milliseconds(timeout_ms);
 
     ConnectionPoolOptions pool_opts;
-    pool_opts.size = 3;
+    pool_opts.size = pool_size ? pool_size : 3;
 
     try {
         if (redis_type == 0) {
